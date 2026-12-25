@@ -28,7 +28,7 @@ case "${1:-}" in
   abrir) xdg-open "http://127.0.0.1:$PORTA" ;;
   estado) systemctl --user --no-pager -n 15 status $S ;;
   parar) systemctl --user disable --now $S ;;
-  lista) tmux -L inema list-sessions ;;
-  entrar) exec tmux -L inema attach-session -t "=${2:?nome do terminal (veja: mosaico.sh lista)}" ;;
+  lista) tmux -L arckhe list-sessions ;;
+  entrar) exec tmux -L arckhe attach-session -t "=${2:?nome do terminal (veja: mosaico.sh lista)}" ;;
   *) sed -n 2p "$0"; exit 1 ;;
 esac

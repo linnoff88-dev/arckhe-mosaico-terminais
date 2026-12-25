@@ -1,0 +1,42 @@
+{
+ "schema": "arckhe/v1",
+ "repo": "arckhe-mosaico-terminais",
+ "nucleo": "N14",
+ "pilar": "",
+ "camada": "projeto",
+ "ponto_entrada": "",
+ "entry_point_curatorado": false,
+ "capacidades": [
+  "kit",
+  "curso"
+ ],
+ "dependencias": [],
+ "irmaos_recomendados": [
+  "arckhe-2027-10x",
+  "arckhe-5-mods",
+  "arckhe-5niveiscc"
+ ],
+ "evidencias": {
+  "capa": true,
+  "favicon": true,
+  "index_raiz": true,
+  "guia_bytes": 15914,
+  "rota_conteudo": "guia/index.html",
+  "guia_en": false,
+  "guia_es": false,
+  "testes": false,
+  "codigo": true,
+  "readme_generico": false
+ },
+ "rubrica": {
+  "conteudo": 15,
+  "descoberta": 20,
+  "executabilidade": 14,
+  "navegacao": 20,
+  "conectividade": 0,
+  "total": 69
+ },
+ "origem": "reconciliado-2026-12-25",
+ "fonte_unica": "NUCLEOS.md + _49_nucleos_map.json",
+ "nucleo_titulo": "Claude Code / Codex (ferramentas e cursos)"
+}

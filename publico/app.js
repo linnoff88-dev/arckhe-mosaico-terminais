@@ -380,7 +380,7 @@ function completo(c) {
   const caixa = el('div', { className: 'term' }); $('palco').append(caixa);
   const toque = matchMedia('(pointer: coarse)').matches;
   const term = new Terminal({ fontFamily: "'JetBrains Mono', 'DejaVu Sans Mono', monospace", fontSize: toque ? 12 : 14, cursorBlink: true, scrollback: 0, allowProposedApi: false,
-    theme: { background: '#08080b', foreground: '#e9e9ee', cursor: '#facc15', selectionBackground: '#4a4320' } });
+    theme: { background: '#08080b', foreground: '#e9e9ee', cursor: '#6c67bd', selectionBackground: '#4a4320' } });
   const fit = new FitAddon.FitAddon(); term.loadAddon(fit); term.open(caixa);
   let ws, fim = false, tentativa, falhas = 0;
   const manda = (o) => { if (ws?.readyState === 1) ws.send(JSON.stringify(o)); };

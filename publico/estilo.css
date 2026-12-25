@@ -3,7 +3,7 @@
 @font-face { font-family: 'JetBrains Mono'; src: url(/v/mono.woff2) format('woff2'); font-display: swap; }
 :root {
   --bg: #0c0c10; --bg2: #14141b; --card: #16161e; --line: #272730; --line2: #3a3a46; --txt: #e9e9ee; --mut: #9a9aa6;
-  --amb: #facc15; --tinta: #1a1206; --bad: #ff8d85; --azul: #7cc4ff; --ok: #7ddba3;
+  --amb: #6c67bd; --tinta: #0a0a14; --bad: #ff8d85; --azul: #7cc4ff; --ok: #7ddba3;
   --mono: 'JetBrains Mono', 'DejaVu Sans Mono', monospace; --col: 350px; --linhas: 9;
   color-scheme: dark;
 }

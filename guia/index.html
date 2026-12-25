@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mosaico: todos os seus terminais numa tela só — ARCKHÉ AI</title>
+<link rel="icon" href="https://linnoff88-dev.github.io/arckhe-mosaico-terminais/capa/favicon.ico" type="image/x-icon">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Sora,'Segoe UI',system-ui,sans-serif;background:#0a0a14;color:#e8e6e0;min-height:100vh;line-height:1.6}
+.hero{background:radial-gradient(ellipse at 30% 20%,#1a1a2e 0%,#0a0a14 70%);padding:3rem 1.5rem;text-align:center;border-bottom:1px solid #26263a}
+.hero h1{font-size:2.3rem;background:linear-gradient(135deg,#6C67BD,#697B93);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:#AA85B1;margin:1rem auto;max-width:700px}
+.nav{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;padding:1rem}
+.nav a{color:#697B93;text-decoration:none;padding:.5rem 1rem;border:1px solid #26263a;border-radius:8px}
+.nav a:hover{border-color:#6C67BD;color:#6C67BD}
+.wrap{max-width:860px;margin:0 auto;padding:2rem 1.5rem}
+.wrap h2{color:#6C67BD;font-size:1.3rem;margin:1.8rem 0 .8rem;border-bottom:1px solid #26263a;padding-bottom:.4rem}
+.wrap h3{color:#AA85B1;font-size:1.05rem;margin:1rem 0 .5rem}
+.wrap p{margin:.8rem 0}
+.wrap strong{color:#AA85B1}
+.wrap a{color:#697B93}
+.wrap ul,.wrap ol{margin:.8rem 0 .8rem 1.3rem}
+.wrap li{margin:.4rem 0}
+pre{background:#14141f;border:1px solid #26263a;border-radius:8px;padding:1rem;overflow-x:auto;margin:1rem 0;font-size:.85rem;color:#d8b4fe}
+code{background:#1a1a2e;padding:.1rem .3rem;border-radius:4px;color:#AA85B1;font-size:.9em}
+table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.88rem}
+th{background:#14141f;color:#6C67BD;text-align:left;padding:.6rem;border:1px solid #26263a}
+td{padding:.6rem;border:1px solid #26263a;color:#c7c2d0}
+img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}
+.rodape{text-align:center;padding:2rem;color:#6b6880;font-size:.85rem}
+.rodape a{color:#697B93}
+</style>
+</head>
+<body>
+<div class="hero"><h1>Mosaico: todos os seus terminais numa tela só</h1><p>O Mosaico é uma página que mostra, ao mesmo tempo, todos os terminais abertos no seu computador Linux. Cada um vira um cartão ao vivo: dá para ver quem está trabalhando, quem terminou e quem parou para fazer uma pergu...</p></div>
+<div class="nav"><a href="https://linnoff88-dev.github.io/arckhe-mosaico-terminais/">Início</a><a href="https://linnoff88-dev.github.io/arckhe-mosaico-terminais/guia/">Guia</a></div>
+<div class="wrap">
+<h1>Mosaico: todos os seus terminais numa tela só</h1>
+<h2>O que é</h2>
+<p>O Mosaico é uma página que mostra, ao mesmo tempo, todos os terminais abertos no seu computador Linux. Cada um vira um cartão ao vivo: dá para ver quem está trabalhando, quem terminou e quem parou para fazer uma pergunta. Um clique abre o terminal em tela cheia, no computador ou no celular. Serve para quem deixa vários agentes de IA (Claude Code ou Codex) trabalhando juntos e perde tempo procurando a aba certa. Precisa de um computador com Linux.</p>
+<h2>Quanto custa</h2>
+<p>O Mosaico é grátis e não chama IA nem API. Quem usa o Claude Code ou o Codex dentro dos terminais continua gastando a própria assinatura, como já gastava.</p>
+<h2>O que vem no kit</h2>
+<p>Este kit serve para acompanhar e comandar vários terminais sem caçar aba. Para isso, você recebe:</p>
+<ul>
+<li><strong>Grade ao vivo:</strong> estado, pergunta aberta, contexto, modelo e conta de cada terminal.</li>
+<li><strong>Cota de cada conta:</strong> no topo, quanto já foi usado do Claude e do Codex, nas 5 horas e na semana, e quando zera.</li>
+<li><strong>Robôs e vigias:</strong> o que roda sem tela. Cada Claude ou Codex chamado por um programa, com o pedido que recebeu, o que fez por último e quem disparou; e os horários e serviços da máquina.</li>
+<li><strong>Ver depois:</strong> um botão separa a pergunta que você não quer responder agora. Se a conversa andar e perguntar de novo, ela volta sozinha para Esperando você.</li>
+<li><strong>Um número para cada terminal:</strong> fixo, igual em todos os aparelhos. Digite o número na busca e dê <code>Enter</code> para abrir.</li>
+<li><strong>Lista para achar rápido:</strong> uma linha por terminal, com busca por número, nome, projeto ou pasta.</li>
+<li><strong>O projeto de verdade:</strong> cada cartão mostra em que projeto a conversa mais mexe, acima da pasta onde ela abriu.</li>
+<li><strong>Do seu jeito:</strong> arraste os cartões, ordene, escolha o que aparece neles e dê cor a cada projeto ou terminal.</li>
+<li><strong>Terminal completo no navegador:</strong> com teclado, cores, toque e botões para celular.</li>
+<li><strong>Trazer para cá:</strong> passa uma conversa do Claude de uma aba comum para o Mosaico, sem perder o histórico.</li>
+<li><strong>Recuperar o que caiu:</strong> a máquina reiniciou? Um botão mostra as conversas do Claude que estavam abertas e reabre as que você marcar.</li>
+<li><strong>Acesso de fora:</strong> pelo Tailscale, com código.</li>
+<li><code>mosaico.sh</code>: instala, mostra o código e o endereço.</li>
+<li><code>extras/statusline.sh</code>: faz o Claude Code informar contexto e modelo ao Mosaico.</li>
+<li><code>extras/no-tmux.sh</code>: faz o seu próprio comando de abrir o Claude ou o Codex aparecer na aba e no Mosaico ao mesmo tempo.</li>
+<li><code>testes/</code>: <code>npm test</code>, com terminais próprios, sem tocar nos seus.</li>
+</ul>
+<hr>
+<h2>Instalação técnica</h2>
+<p>Precisa de Linux com systemd, Node 20 ou mais novo, <code>tmux</code>, compilador (para o <code>node-pty</code>) e, para ler as abas do GNOME Terminal, <code>python3-gi</code>, <code>gir1.2-atspi-2.0</code> e <code>wmctrl</code>. No Ubuntu:</p>
+<pre>
+sudo apt install tmux build-essential python3-gi gir1.2-atspi-2.0 wmctrl jq
+gsettings set org.gnome.desktop.interface toolkit-accessibility true
+git clone https://github.com/linnoff88-dev/arckhe-mosaico-terminais &amp;&amp; cd mosaico-terminais
+./mosaico.sh instalar
+</pre>
+<p>Testado em Ubuntu com GNOME Terminal, em X11 e por RDP. Em outro terminal gráfico, os terminais abertos pelo próprio Mosaico funcionam igual; as abas de fora não aparecem.</p>
+<p>Para ver contexto e modelo nos cartões, ligue o <code>extras/statusline.sh</code>. O estado "Esperando você" aparece quando há um menu de escolha na tela ou uma linha com <code>Sua resposta:</code>. "Pode fechar" aparece quando não há pergunta e a resposta diz <code>Pode fechar o terminal</code>. Peça isso no seu <code>CLAUDE.md</code>: "quando precisar de mim, termine com <code>Sua resposta: &lt;pergunta&gt;</code>".</p>
+<p>Para o seu lançador abrir nos dois lugares, ponha no começo dele:</p>
+<pre>
+. /caminho/arckhe-mosaico-terminais/extras/no-tmux.sh &amp;&amp; no_tmux cc &quot;$0&quot; &quot;$@&quot;
+</pre>
+<p>Só conversa vai para o tmux; <code>-p</code>, subcomandos, robôs e sessões com chave de API seguem direto. Fechar a aba não encerra o terminal: use <code>/exit</code> ou <strong>Encerrar</strong>. Para pular uma vez, <code>NO_TMUX=1</code>.</p>
+<h2>O processo, do início ao fim</h2>
+<p>1. ⚙️ <strong>Instalar</strong> (uma vez): <code>./mosaico.sh instalar</code>. Sobe o serviço <code>mosaico-terminais</code>, que volta sozinho depois de reiniciar a máquina.</p>
+<p>2. 🧠 <strong>Pegar o código de acesso</strong>: <code>./mosaico.sh codigo</code>. Cada navegador pede uma vez e lembra por 30 dias.</p>
+<p>3. 🧠 <strong>Abrir</strong>: <code>http://127.0.0.1:8796</code> no RDP. De fora, com o Tailscale ligado no aparelho, o endereço que <code>./mosaico.sh endereco</code> mostra.</p>
+<p>4. 🧠 <strong>Olhar a grade</strong> (o botão <strong>Ajuda</strong> explica tudo na própria tela): os cartões ficam agrupados em Esperando você, Trabalhando, Rodando no fundo, Ver depois, Parado, Pode fechar e Sem Claude.</p>
+<p>5. 🧠 <strong>Separar</strong> o que fica para mais tarde: <strong>Ver depois</strong>, no cartão ou na tela cheia. <strong>Voltar à fila</strong> desfaz.</p>
+<p>6. 🧠 <strong>Ver o que roda sem tela</strong>: o botão <strong>Robôs e vigias</strong>, na linha das cotas. Clique numa linha para os detalhes.</p>
+<p>7. 🧠 <strong>Arrumar</strong> a grade: arraste os cartões (no celular, pela alça ⠿; no teclado, <code>Alt</code>+setas), escolha em <strong>Ordenar</strong> e use <strong>Personalizar</strong> para informações e cores. <strong>Lista</strong> troca os cartões por uma linha cada; na busca, <code>Enter</code> abre o primeiro achado.</p>
+<p>8. 🧠 <strong>Clicar</strong> num cartão abre em tela cheia. <code>Alt+PageDown</code> e <code>Alt+PageUp</code> passam para o próximo e o anterior.</p>
+<p>9. 🧠 <strong>Trabalhar</strong>: abra os próximos por <strong>Novo terminal</strong>. Os antigos passam para cá com <strong>Trazer para cá</strong>.</p>
+<p>10. 🧠 <strong>Depois de uma queda</strong>: abra o Mosaico e clique em <strong>Recuperar o que caiu</strong>. Ele só aparece quando há o que recuperar.</p>
+<p>11. ⚙️ <strong>Atualizar</strong>: depois de mudar o código, <code>npm test</code> e <code>./mosaico.sh instalar</code>. Os terminais abertos continuam vivos.</p>
+<h2>Dois tipos de terminal</h2>
+<table>
+<tr><th></th><th>Aba do RDP</th><th>Completo (tmux)</th></tr>
+<tr><th>Como nasce</th><th>qualquer aba do GNOME Terminal</th><th><strong>Novo terminal</strong> ou <strong>Trazer para cá</strong></th></tr>
+<tr><th>Ver ao vivo</th><th>sim, texto sem cor</th><th>sim, igual ao terminal</th></tr>
+<tr><th>Digitar pelo Mosaico</th><th>não</th><th>sim, inclusive no celular</th></tr>
+<tr><th>Se o RDP cair e reiniciar</th><th>fecha</th><th>continua</th></tr>
+</table>
+<p>A aba do RDP é só leitura de propósito: o GNOME Terminal não deixa mandar texto para uma aba específica, e simular o teclado digitaria na aba que estivesse na frente.</p>
+<p><strong>Trazer para cá</strong> fecha o Claude na aba e continua a mesma conversa no tmux (<code>claude --resume</code>), na mesma pasta e conta. Só funciona com a conversa parada; texto digitado e não enviado se perde.</p>
+<p><strong>Recuperar o que caiu</strong> mostra as conversas do Claude que estavam abertas quando a máquina reiniciou, no tmux ou em abas, com as que pararam no meio do trabalho primeiro. Cada uma volta com o histórico, na mesma pasta e conta, e fica parada: nada é enviado, então não gasta cota. Um comando que estava rodando dentro dela não volta; peça para continuar. Codex e Bash não entram na lista. Vale para reinício da máquina; se só o Claude fechou, use <code>claude --resume</code>.</p>
+<p>No terminal completo, <code>Shift</code>+arrastar seleciona, <code>Ctrl+C</code> copia o que estiver selecionado e <code>Ctrl+V</code> cola. Para abrir o mesmo terminal numa aba do RDP: <code>./mosaico.sh entrar &lt;nome&gt;</code>.</p>
+<h2>Segurança</h2>
+<p>Quem entra no Mosaico digita em terminais que rodam o Claude sem pedir permissão, ou seja, manda na máquina.</p>
+<ul>
+<li>De fábrica, escuta só em <code>127.0.0.1</code> e no endereço do Tailscale. Não publicar na internet nem por túnel aberto.</li>
+<li>Rede local só se você ligar: <code>./mosaico.sh rede 192.168.x.x</code> (o IP desta máquina); <code>./mosaico.sh rede nao</code> desliga. Ali o tráfego é <code>http</code> sem criptografia: quem capturar a sua rede vê o código e controla a máquina. Use só em rede em que você confia.</li>
+<li>Exige o código; 8 erros travam por um minuto. Trocar o código: apagar <code>.state/codigo</code> e reinstalar (derruba todos os logins).</li>
+<li>O tráfego pelo Tailscale já vai criptografado, por isso o endereço é <code>http</code>.</li>
+</ul>
+<h2>Como funciona</h2>
+<ul>
+<li><code>leitor_abas.py</code>: lê o texto das abas do GNOME Terminal pela acessibilidade do sistema.</li>
+<li><code>fontes.mjs</code>: junta abas, tmux (<code>tmux -L arckhe</code>), <code>~/.claude*/sessions</code> e o retrato que a statusline grava em <code>~/.local/share/arckhe/terminais/estado</code>.</li>
+<li><code>codex.mjs</code>: lê a cota de cada conta do Codex no fim dos registros que ele grava em <code>~/.codex*/sessions</code>, no máximo uma vez por minuto. É a cota da última vez em que a conta foi usada nesta máquina.</li>
+<li><code>fundo.mjs</code>: a janela <strong>Robôs e vigias</strong>. Lê os processos, o histórico das conversas, os timers e serviços do systemd do usuário e o cron. Só leitura, e só enquanto a janela está aberta.</li>
+<li><code>logica.mjs</code>: decide o estado de cada terminal e qual sessão é qual aba. Na dúvida, mostra sem os dados.</li>
+<li><code>numeros.mjs</code>: dá a cada terminal o menor número livre e guarda em <code>.state/numeros.json</code>. O número acompanha a conversa em <strong>Trazer para cá</strong> e em <strong>Recuperar o que caiu</strong>; quem fecha solta o número depois de uma hora.</li>
+<li><code>projeto.mjs</code>: descobre o projeto pelos arquivos das últimas 150 ações de cada conversa do Claude, lendo só o fim do histórico, nesta máquina. É uma estimativa: conversa curta ou que mexe em vários pode sair com o nome errado. Para corrigir, abra o terminal e use <strong>Projeto</strong>, ou rode <code>./mosaico.sh projeto 12 nome-certo</code> (12 é o número do terminal; dentro de um terminal do Mosaico, dispensa o número). <code>auto</code> volta ao automático. A correção vale para a conversa; depois de <code>/clear</code> começa outra.</li>
+<li><code>depois.mjs</code>: guarda em <code>.state/depois.json</code> as conversas separadas em <strong>Ver depois</strong>, iguais em todos os aparelhos. A separação acaba quando a conversa volta a trabalhar ou aparece outra pergunta.</li>
+<li><code>preferencias.mjs</code>: guarda ordem, informações e cores em <code>.state/preferencias.json</code>.</li>
+<li><code>servidor.mjs</code> e <code>acesso.mjs</code>: página, login e ligação ao vivo. Sem ninguém com a tela aberta, só a lista das conversas é anotada.</li>
+<li><code>recuperar.mjs</code>: a cada 20 segundos anota em <code>.state/abertas.json</code> nome, pasta e conta das conversas abertas (nunca o conteúdo). Se o serviço volta em outro boot, essa lista vira o que caiu.</li>
+</ul>
+<p>Não usa IA nem API. Testes: <code>npm test</code> (tmux e pasta próprios, não toca nos seus terminais).</p>
+<p>Variáveis: <code>MOSAICO_SAIDAS</code> (<code>output</code>, pastas de resultados: nelas vale o projeto do nome da subpasta), <code>MOSAICO_PROJETOS</code> (<code>~/projetos</code>, a pasta que aparece em Novo terminal), <code>MOSAICO_CLAUDE</code> e <code>MOSAICO_CODEX</code> (comando que abre cada agente; sem isso, usa <code>cc.sh</code>/<code>cx.sh</code> da pasta dos projetos ou o comando puro), <code>MOSAICO_PORTA</code> (8796), <code>MOSAICO_REDE=local</code> (desliga o Tailscale), <code>MOSAICO_TMUX</code> (arckhe), <code>MOSAICO_HOSTS</code> (nomes extras aceitos), <code>MOSAICO_ABAS=0</code> (não lê o RDP), <code>MOSAICO_VIGIAS</code> (arquivo JSON com trabalhos em espera, que liga a aba Vigias: <code>{&quot;nome&quot;: {&quot;estado&quot;: &quot;esperando|rodando|feito|falhou|parado&quot;, &quot;desde&quot;: &quot;2026-12-25 11:00&quot;, &quot;fim&quot;, &quot;resultado&quot;, &quot;pasta&quot;}}</code>; o <code>CONTINUAR.md</code> da pasta aparece nos detalhes).</p>
+<p>Projeto do <a href="https://github.com/linnoff88-dev/arckhe-mosaico-terminais">ARCKHÉ AI</a>. Licença MIT.</p>
+</div>
+<div class="rodape">ARCKHÉ AI · <a href="https://github.com/linnoff88-dev/arckhe-mosaico-terminais">arckhe-mosaico-terminais</a></div>
+</body>
+</html>

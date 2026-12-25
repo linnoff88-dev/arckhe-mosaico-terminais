@@ -1,5 +1,7 @@
 # Mosaico: todos os seus terminais numa tela só
 
+[![Mosaico — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-mosaico-terminais/guia/)
+
 ## O que é
 
 O Mosaico é uma página que mostra, ao mesmo tempo, todos os terminais abertos no seu computador Linux. Cada um vira um cartão ao vivo: dá para ver quem está trabalhando, quem terminou e quem parou para fazer uma pergunta. Um clique abre o terminal em tela cheia, no computador ou no celular. Serve para quem deixa vários agentes de IA (Claude Code ou Codex) trabalhando juntos e perde tempo procurando a aba certa. Precisa de um computador com Linux.
@@ -38,7 +40,7 @@ Precisa de Linux com systemd, Node 20 ou mais novo, `tmux`, compilador (para o `
 ```bash
 sudo apt install tmux build-essential python3-gi gir1.2-atspi-2.0 wmctrl jq
 gsettings set org.gnome.desktop.interface toolkit-accessibility true
-git clone https://github.com/inematds/mosaico-terminais && cd mosaico-terminais
+git clone https://github.com/linnoff88-dev/arckhe-mosaico-terminais && cd mosaico-terminais
 ./mosaico.sh instalar
 ```
 
@@ -49,7 +51,7 @@ Para ver contexto e modelo nos cartões, ligue o `extras/statusline.sh`. O estad
 Para o seu lançador abrir nos dois lugares, ponha no começo dele:
 
 ```bash
-. /caminho/mosaico-terminais/extras/no-tmux.sh && no_tmux cc "$0" "$@"
+. /caminho/arckhe-mosaico-terminais/extras/no-tmux.sh && no_tmux cc "$0" "$@"
 ```
 
 Só conversa vai para o tmux; `-p`, subcomandos, robôs e sessões com chave de API seguem direto. Fechar a aba não encerra o terminal: use `/exit` ou **Encerrar**. Para pular uma vez, `NO_TMUX=1`.
@@ -97,7 +99,7 @@ Quem entra no Mosaico digita em terminais que rodam o Claude sem pedir permissã
 ## Como funciona
 
 - `leitor_abas.py`: lê o texto das abas do GNOME Terminal pela acessibilidade do sistema.
-- `fontes.mjs`: junta abas, tmux (`tmux -L inema`), `~/.claude*/sessions` e o retrato que a statusline grava em `~/.local/share/inema/terminais/estado`.
+- `fontes.mjs`: junta abas, tmux (`tmux -L arckhe`), `~/.claude*/sessions` e o retrato que a statusline grava em `~/.local/share/arckhe/terminais/estado`.
 - `codex.mjs`: lê a cota de cada conta do Codex no fim dos registros que ele grava em `~/.codex*/sessions`, no máximo uma vez por minuto. É a cota da última vez em que a conta foi usada nesta máquina.
 - `fundo.mjs`: a janela **Robôs e vigias**. Lê os processos, o histórico das conversas, os timers e serviços do systemd do usuário e o cron. Só leitura, e só enquanto a janela está aberta.
 - `logica.mjs`: decide o estado de cada terminal e qual sessão é qual aba. Na dúvida, mostra sem os dados.
@@ -110,6 +112,6 @@ Quem entra no Mosaico digita em terminais que rodam o Claude sem pedir permissã
 
 Não usa IA nem API. Testes: `npm test` (tmux e pasta próprios, não toca nos seus terminais).
 
-Variáveis: `MOSAICO_SAIDAS` (`output`, pastas de resultados: nelas vale o projeto do nome da subpasta), `MOSAICO_PROJETOS` (`~/projetos`, a pasta que aparece em Novo terminal), `MOSAICO_CLAUDE` e `MOSAICO_CODEX` (comando que abre cada agente; sem isso, usa `cc.sh`/`cx.sh` da pasta dos projetos ou o comando puro), `MOSAICO_PORTA` (8796), `MOSAICO_REDE=local` (desliga o Tailscale), `MOSAICO_TMUX` (inema), `MOSAICO_HOSTS` (nomes extras aceitos), `MOSAICO_ABAS=0` (não lê o RDP), `MOSAICO_VIGIAS` (arquivo JSON com trabalhos em espera, que liga a aba Vigias: `{"nome": {"estado": "esperando|rodando|feito|falhou|parado", "desde": "2026-12-25 11:00", "fim", "resultado", "pasta"}}`; o `CONTINUAR.md` da pasta aparece nos detalhes).
+Variáveis: `MOSAICO_SAIDAS` (`output`, pastas de resultados: nelas vale o projeto do nome da subpasta), `MOSAICO_PROJETOS` (`~/projetos`, a pasta que aparece em Novo terminal), `MOSAICO_CLAUDE` e `MOSAICO_CODEX` (comando que abre cada agente; sem isso, usa `cc.sh`/`cx.sh` da pasta dos projetos ou o comando puro), `MOSAICO_PORTA` (8796), `MOSAICO_REDE=local` (desliga o Tailscale), `MOSAICO_TMUX` (arckhe), `MOSAICO_HOSTS` (nomes extras aceitos), `MOSAICO_ABAS=0` (não lê o RDP), `MOSAICO_VIGIAS` (arquivo JSON com trabalhos em espera, que liga a aba Vigias: `{"nome": {"estado": "esperando|rodando|feito|falhou|parado", "desde": "2026-12-25 11:00", "fim", "resultado", "pasta"}}`; o `CONTINUAR.md` da pasta aparece nos detalhes).
 
-Projeto do [INEMA.CLUB](https://inema.club). Licença MIT.
+Projeto do [ARCKHÉ AI](https://github.com/linnoff88-dev/arckhe-mosaico-terminais). Licença MIT.
